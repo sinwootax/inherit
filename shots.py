@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 H=functools.partial(http.server.SimpleHTTPRequestHandler,directory='../site');
 s=http.server.ThreadingHTTPServer(('127.0.0.1',8123),H);threading.Thread(target=s.serve_forever,daemon=True).start()
-og='<body style="margin:0;width:1200px;height:630px;background:#4a1f35;color:#fff;font-family:Noto Serif CJK KR;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box"><div style="font-size:76px;font-weight:800;line-height:1.35">상속세와 증여세,<br>기한과 금액부터 확인하세요</div><div style="font-size:34px;margin-top:36px;color:#e0a63a;font-family:Noto Sans CJK KR;font-weight:700">신우세무회계사무소 임광준 세무사</div>'
+og='<body style="margin:0;width:1200px;height:630px;background:#4a1f35;color:#fff;font-family:Noto Serif CJK KR;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box"><div style="font-size:76px;font-weight:800;line-height:1.35">상속과 증여,<br>세금까지 설계합니다</div><div style="font-size:34px;margin-top:36px;color:#e0a63a;font-family:Noto Sans CJK KR;font-weight:700">신우 상속증여센터, 세무사 임광준</div>'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     g=b.new_page(viewport={'width':1200,'height':630});g.set_content(og);g.screenshot(path='../site/og.png')
