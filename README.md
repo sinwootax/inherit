@@ -1,4 +1,4 @@
-# 신우 상속·증여세 안내 사이트
+# 신우 상속증여센터
 
 GitHub Pages로 게시하는 정적 사이트입니다. 게시 주소: https://inherit.swtax.co.kr
 

@@ -77,7 +77,7 @@ if(form){
     if(!f.consent.checked)return bad('개인정보 수집·이용에 동의해 주세요.',f.consent);
     if(window.__preview)return bad('미리보기 화면이라 전송되지 않습니다. 사이트를 게시하면 이 버튼으로 접수됩니다.');
     err.hidden=true;sub.disabled=true;sub.textContent='전송 중…';
-    const c=f.category.value,data={access_key:'fa2c2ce3-1f67-400d-8c88-c8a3322038f7',subject:'[상속증여 사이트 상담신청] '+c+' - '+f.name.value.trim(),from_name:'신우 상속·증여세 사이트','상담 분야':c,'성함':f.name.value.trim(),'연락처':tel,'신청자 이메일':em||'(입력 없음)','상담 내용':f.message.value.trim()||'(입력 없음)','개인정보 수집·이용 동의':'동의함','접수 시각':new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),botcheck:f.website.value};
+    const c=f.category.value,data={access_key:'fa2c2ce3-1f67-400d-8c88-c8a3322038f7',subject:'[상속증여센터 상담신청] '+c+' - '+f.name.value.trim(),from_name:'신우 상속증여센터','상담 분야':c,'성함':f.name.value.trim(),'연락처':tel,'신청자 이메일':em||'(입력 없음)','상담 내용':f.message.value.trim()||'(입력 없음)','개인정보 수집·이용 동의':'동의함','접수 시각':new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),botcheck:f.website.value};
     if(em)data.email=em;
     const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ac.signal}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;form.reset();form.hidden=true;$('adone').hidden=false;$('adone').focus()})
