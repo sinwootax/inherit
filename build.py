@@ -3,6 +3,7 @@ from content import *
 BASE='https://inherit.swtax.co.kr'   # 게시 주소가 정해지면 이 한 줄만 바꿉니다
 DATE='2026-12-31';DK='2026년 12월 31일'
 NAME='신우 상속증여센터';OUT='../site';SRC='./'
+VERIFY='<meta name="naver-site-verification" content="7fd8c93fd7867a9a19be218afba030897464f135" />\n'  # 네이버 소유확인: 지우지 마세요
 TEL='02-792-3579';KA='https://pf.kakao.com/_WxhyqC/chat'
 OFF={"@type":"AccountingService","@id":"https://www.swtax.co.kr/#office","name":"신우세무회계사무소","alternateName":"Sinwoo Tax & Accounting Office","url":"https://www.swtax.co.kr/","telephone":"+82-2-792-3579","faxNumber":"+82-508-118-1179","email":"wetax77@naver.com","image":BASE+"/og.png","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"서울특별시","addressLocality":"용산구","streetAddress":"새창로 217, 1303호(한강로2가, 토투밸리)"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:30","closes":"17:30"},"areaServed":"KR","knowsAbout":["상속세","증여세","가업승계","비상장주식 평가","부동산 감정평가와 상속세"],"employee":{"@id":BASE+"/about.html#person"},"sameAs":["https://pf.kakao.com/_WxhyqC","https://blog.naver.com/wetax"]}
 PER={"@type":"Person","@id":BASE+"/about.html#person","name":"임광준","jobTitle":"세무사","worksFor":{"@id":"https://www.swtax.co.kr/#office"},"url":BASE+"/about.html","image":BASE+"/profile.jpg"}
@@ -25,7 +26,7 @@ def page(slug,title,desc,main,graph,robots='index,follow,max-snippet:-1,max-imag
     typ='website' if slug=='index' else 'article'
     return f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t)}</title>
+{VERIFY if slug=="index" else ""}<title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{u}">
